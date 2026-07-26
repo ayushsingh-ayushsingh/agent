@@ -147,6 +147,7 @@
 }
 
 :root {
+    --radius: 0rem;
     --destructive-foreground: var(--color-red-700);
     --info: var(--color-blue-500);
     --info-foreground: var(--color-blue-700);
@@ -181,11 +182,10 @@
     --chart-3: var(--color-cyan-900);
     --chart-4: var(--color-amber-400);
     --chart-5: var(--color-amber-500);
-    --radius: 0.5rem;
     --sidebar: var(--color-neutral-50);
     --sidebar-foreground: color-mix(
         in srgb,
-        var(--color-neutral-800) 64%,
+        var(--color-neutral-800) 90%,
         var(--sidebar)
     );
     --sidebar-primary: var(--color-neutral-800);

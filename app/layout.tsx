@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
 
 const custom = Geist_Mono({
   variable: "--font-custom",
@@ -23,7 +24,14 @@ export default async function RootLayout({
         className={`${custom.variable} antialiased`}
         cz-shortcut-listen="true"
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

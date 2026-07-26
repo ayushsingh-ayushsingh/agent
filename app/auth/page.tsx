@@ -17,9 +17,11 @@ const AuthPage = () => {
   const { data, isPending } = useSession();
 
   useEffect(() => {
+    setIsLoading(true);
     if (data?.session) {
       router.replace("/dashboard");
     }
+    setIsLoading(false);
   }, [data, router]);
 
   return (
