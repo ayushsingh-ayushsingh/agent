@@ -32,9 +32,9 @@ export default async function Page({
 
   return (
     <SidebarProvider>
-      <AppSidebar />
+      <AppSidebar className="z-999" />
       <SidebarInset>
-        <header className="flex h-10 shrink-0 items-center sticky border-b top-0 gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-10">
+        <header className="z-9 bg-background flex h-10 shrink-0 items-center sticky border-b top-0 gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-10">
           <div className="flex items-center gap-2 px-2">
             <SidebarTrigger className="-mx-1" />
             <Separator
@@ -56,7 +56,7 @@ export default async function Page({
             </Breadcrumb>
           </div>
         </header>
-        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">{children}</div>
+        <div className="flex flex-1 flex-col gap-4">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

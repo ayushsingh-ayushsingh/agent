@@ -1,13 +1,61 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar:hover {
+    cursor: grab !important;
+}
+
+::-webkit-scrollbar:active {
+    cursor: grabbing;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: --alpha(var(--color-neutral-500) / 35%);
+    border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: --alpha(var(--color-neutral-500) / 75%);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background-color: --alpha(var(--color-neutral-500) / 15%);
+    border-radius: var(--radius);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: --alpha(var(--color-neutral-500) / 45%);
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.shiki {
+    max-height: 60vh;
+}
+
 @theme inline {
-    /*--font-mono: var(--font-mono);*/
-    /*--font-sans: var(--font-sans);*/
-    /*--font-heading: var(--font-heading);*/
+    --font-mono: var(--font-mono);
+    --font-sans: var(--font-sans);
+    --font-heading: var(--font-heading);
     --animate-skeleton: skeleton 2s -1s infinite linear;
     --animate-caret-blink: 1s ease-out infinite caret-blink;
     --animate-toast-success-odd: toast-success-odd 0.32s
@@ -147,7 +195,7 @@
 }
 
 :root {
-    --radius: 0rem;
+    --radius: 0.5rem;
     --destructive-foreground: var(--color-red-700);
     --info: var(--color-blue-500);
     --info-foreground: var(--color-blue-700);

@@ -12,7 +12,6 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
-  console.log("Check the presence: ", !!getCloudflareContext().env.AI);
 
   const { env } = getCloudflareContext();
   const workersai = createWorkersAI({

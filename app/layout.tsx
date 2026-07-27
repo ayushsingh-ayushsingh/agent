@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { AnchoredToastProvider, ToastProvider } from "@/components/ui/toast";
+import { cn } from "@/lib/utils";
 
-const custom = Geist_Mono({
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+
+const geistMono = Geist_Mono({subsets:['latin'],variable:'--font-mono'});
+const interHeading = Inter({subsets:['latin'],variable:'--font-heading'});
+
+const custom = Inter({
   variable: "--font-custom",
   subsets: ["latin"],
 });
@@ -19,9 +26,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={cn("font-mono", inter.variable, interHeading.variable, geistMono.variable)}>
       <body
-        className={`${custom.variable} antialiased`}
+        className={`${custom.variable} ${geistMono.variable} ${interHeading.variable} antialiased`}
         cz-shortcut-listen="true"
       >
         <ThemeProvider
@@ -30,7 +37,11 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <ToastProvider>
+            <AnchoredToastProvider>
+              <main>{children}</main>
+            </AnchoredToastProvider>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -23,8 +23,13 @@ import {
   CreditCardIcon,
   BellIcon,
   LogOutIcon,
+  LaptopIcon,
+  MoonIcon,
+  SunIcon,
 } from "lucide-react";
-import { ModeToggle } from "@/components/mode-toggle";
+import { useTheme } from "next-themes";
+import { ButtonGroup } from "./ui/button-group";
+import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group";
 
 export function NavUser({
   user,
@@ -36,6 +41,12 @@ export function NavUser({
   };
 }) {
   const { isMobile } = useSidebar();
+  const { theme, setTheme } = useTheme();
+
+  if (!theme || theme === undefined) {
+    setTheme("system");
+  }
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -98,7 +109,26 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <ModeToggle />
+            <DropdownMenuItem className={"capitalize flex justify-between"}>
+              {theme}
+              <ToggleGroup defaultValue={[`${theme}`]}>
+                <ToggleGroupItem
+                  onClick={() => setTheme("system")}
+                  value="system"
+                >
+                  <LaptopIcon />
+                </ToggleGroupItem>
+                <ToggleGroupItem
+                  onClick={() => setTheme("light")}
+                  value="light"
+                >
+                  <SunIcon />
+                </ToggleGroupItem>
+                <ToggleGroupItem onClick={() => setTheme("dark")} value="dark">
+                  <MoonIcon />
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <LogOutIcon />
