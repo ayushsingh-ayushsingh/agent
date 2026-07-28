@@ -61,7 +61,7 @@ const INITIAL_COMPONENTS: Partial<Components> = {
     return (
       <div className="w-full my-4">
         <CodeBlock>
-          <CodeBlockGroup className="border-border border-b px-4 py-2">
+          <CodeBlockGroup className="border-border border-b px-2 py-1">
             <div className="flex items-center gap-2">
               <div className="bg-primary/10 text-primary rounded px-2 py-1 text-xs font-medium">
                 {language}
@@ -82,7 +82,7 @@ const INITIAL_COMPONENTS: Partial<Components> = {
           </CodeBlockGroup>
           <CodeBlockCode
             code={children as string}
-            language="javascript"
+            language={language}
             theme={theme === "light" ? "github-light" : "github-dark"}
             className="dark:[&_pre]:bg-background!"
           />
