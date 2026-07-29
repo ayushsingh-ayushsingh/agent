@@ -28,8 +28,8 @@ import {
   SunIcon,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-import { ButtonGroup } from "./ui/button-group";
 import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group";
+import { signOut } from "@/lib/auth-client";
 
 export function NavUser({
   user,
@@ -58,7 +58,9 @@ export function NavUser({
           >
             <Avatar>
               <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarFallback className={"uppercase"}>
+                {user.name.slice(0, 2)}
+              </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>
@@ -109,28 +111,36 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className={"capitalize flex justify-between"}>
-              {theme}
-              <ToggleGroup defaultValue={[`${theme}`]}>
-                <ToggleGroupItem
-                  onClick={() => setTheme("system")}
-                  value="system"
-                >
-                  <LaptopIcon />
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  onClick={() => setTheme("light")}
-                  value="light"
-                >
-                  <SunIcon />
-                </ToggleGroupItem>
-                <ToggleGroupItem onClick={() => setTheme("dark")} value="dark">
-                  <MoonIcon />
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </DropdownMenuItem>
+            <DropdownMenuItem
+              className={"capitalize flex justify-between"}
+              render={
+                <div>
+                  {theme}
+                  <ToggleGroup defaultValue={[`${theme}`]}>
+                    <ToggleGroupItem
+                      onClick={() => setTheme("system")}
+                      value="system"
+                    >
+                      <LaptopIcon />
+                    </ToggleGroupItem>
+                    <ToggleGroupItem
+                      onClick={() => setTheme("light")}
+                      value="light"
+                    >
+                      <SunIcon />
+                    </ToggleGroupItem>
+                    <ToggleGroupItem
+                      onClick={() => setTheme("dark")}
+                      value="dark"
+                    >
+                      <MoonIcon />
+                    </ToggleGroupItem>
+                  </ToggleGroup>
+                </div>
+              }
+            ></DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={async () => await signOut()}>
               <LogOutIcon />
               Log out
             </DropdownMenuItem>

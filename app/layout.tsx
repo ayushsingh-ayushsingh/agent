@@ -5,10 +5,10 @@ import { ThemeProvider } from "next-themes";
 import { AnchoredToastProvider, ToastProvider } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
-const geistMono = Geist_Mono({subsets:['latin'],variable:'--font-mono'});
-const interHeading = Inter({subsets:['latin'],variable:'--font-heading'});
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const interHeading = Inter({ subsets: ["latin"], variable: "--font-heading" });
 
 const custom = Inter({
   variable: "--font-custom",
@@ -26,7 +26,17 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-mono", inter.variable, interHeading.variable, geistMono.variable)}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      suppressContentEditableWarning
+      className={cn(
+        "font-sans",
+        inter.variable,
+        interHeading.variable,
+        geistMono.variable,
+      )}
+    >
       <body
         className={`${custom.variable} ${geistMono.variable} ${interHeading.variable} antialiased`}
         cz-shortcut-listen="true"

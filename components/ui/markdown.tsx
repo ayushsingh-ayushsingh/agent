@@ -8,6 +8,7 @@ import { CodeBlock, CodeBlockCode, CodeBlockGroup } from "./code-block";
 import { Button } from "./button";
 import { Check, Copy } from "lucide-react";
 import { useTheme } from "next-themes";
+import { MarimoBlock } from "./marimo-block";
 
 export type MarkdownProps = {
   children: string;
@@ -29,6 +30,7 @@ function extractLanguage(className?: string): string {
 
 const INITIAL_COMPONENTS: Partial<Components> = {
   code: function CodeComponent({ className, children, ...props }) {
+    const { theme } = useTheme();
     const [copied, setCopied] = useState(false);
 
     const isInline =
@@ -50,13 +52,17 @@ const INITIAL_COMPONENTS: Partial<Components> = {
     }
 
     const language = extractLanguage(className);
-    const { theme } = useTheme();
 
     const handleCopy = () => {
       navigator.clipboard.writeText(children as string);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     };
+
+    // Marimo: render as embedded notebook
+    if (language === "marimo") {
+      return <MarimoBlock code={children as string} />;
+    }
 
     return (
       <div className="w-full my-4">
