@@ -35,6 +35,15 @@ import base64 as ___base64___
 import io as ___io___
 
 def ___make_bundle___(obj):
+    try:
+        mod = getattr(type(obj), '__module__', '')
+        if 'plotly' in mod and hasattr(obj, 'to_html'):
+            import plotly.io as ___pio___
+            html = ___pio___.to_html(obj, include_plotlyjs='cdn', full_html=False)
+            if html:
+                return {'text/html': html}
+    except Exception:
+        pass
     bundle = {}
     try:
         if hasattr(obj, '_repr_mimebundle_'):
@@ -127,12 +136,6 @@ except Exception:
     pass
 
 try:
-    import plotly.io as ___pio___
-    ___pio___.renderers.default = 'notebook'
-except Exception:
-    pass
-
-try:
     import IPython.display as ___ipd___
     ___orig_ipython_display___ = ___ipd___.display
     def ___patched_ipython_display___(*objs, **kwargs):
@@ -160,6 +163,19 @@ export class PyodideManager {
   private pyodide: PyodideType | null = null;
   private stdoutBuffer: string[] = [];
   private stderrBuffer: string[] = [];
+  private cancelled = false;
+
+  cancel(): void {
+    this.cancelled = true;
+  }
+
+  resetCancel(): void {
+    this.cancelled = false;
+  }
+
+  get isCancelled(): boolean {
+    return this.cancelled;
+  }
 
   async load(onProgress?: (msg: string) => void): Promise<void> {
     if (globalPyodide) {
@@ -233,19 +249,42 @@ json.dumps(___d___)
     this.stdoutBuffer = [];
     this.stderrBuffer = [];
     const start = performance.now();
+    if (this.cancelled) {
+      return { output: "", error: null, stderr: "", status: "idle", executionTimeMs: 0, displayData: [] };
+    }
     const fullCode = PROLOGUE + "\n" + code;
 
     try {
       await this.pyodide.loadPackagesFromImports(code);
+      if (this.cancelled) throw new Error("Execution cancelled");
       this.stdoutBuffer = [];
       this.stderrBuffer = [];
       const result = await this.pyodide.runPythonAsync(fullCode);
-      const executionTimeMs = Math.round(performance.now() - start);
-      let output = this.cleanOutput(this.stdoutBuffer.join("\n"));
+
       if (result !== undefined && result !== null) {
+        const pendingCount = this.pyodide.runPython("len(___display_data___)");
+        if (pendingCount === 0) {
+          try {
+            this.pyodide.globals.set('___last_val___', result);
+            this.pyodide.runPython(`
+if ___last_val___ is not None:
+    try:
+        ___b___ = ___make_bundle___(___last_val___)
+        if ___b___:
+            ___display_data___.append(___encode_bundle___(___b___))
+    except Exception:
+        pass
+`);
+          } catch {}
+        }
+      }
+
+      const executionTimeMs = Math.round(performance.now() - start);
+      const displayData = this.extractDisplayData();
+      let output = this.cleanOutput(this.stdoutBuffer.join("\n"));
+      if (result !== undefined && result !== null && displayData.length === 0) {
         output += (output ? "\n" : "") + String(result);
       }
-      const displayData = this.extractDisplayData();
       const stderr = this.cleanOutput(this.stderrBuffer.join("\n"));
       return {
         output: output.trim(),
@@ -275,6 +314,7 @@ json.dumps(___d___)
   ): Promise<CellResult[]> {
     const results: CellResult[] = [];
     for (let i = 0; i < codes.length; i++) {
+      if (this.cancelled) break;
       const cellResult: CellResult = {
         id: `cell-${i}`,
         code: codes[i],

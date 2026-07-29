@@ -122,7 +122,7 @@ print("This line never runs")`,
   return (
     <main className="min-h-[60vh] w-full bg-background p-6">
       <div className="w-full mx-auto space-y-6">
-        <div className="space-y-2">
+        <div className="space-y-2 prose dark:prose-invert max-w-none">
           <h1 className="text-3xl font-bold tracking-tight">WASM Python Notebook</h1>
           <p className="text-muted-foreground">
             Full Jupyter-like experience in your browser. Rich outputs: HTML tables, images,

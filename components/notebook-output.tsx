@@ -9,11 +9,11 @@ function hasScripts(html: string): boolean {
   return /<script[\s>/]/i.test(html);
 }
 
-const section = "border-t border-border/40";
+const separator = "border-t border-border/40";
 
 function StdoutOutput({ text }: { text: string }) {
   return (
-    <div className={`${section} px-4 py-2`}>
+    <div className={`${separator} px-4 py-2`}>
       <pre className="text-sm font-mono whitespace-pre-wrap">{text}</pre>
     </div>
   );
@@ -21,7 +21,7 @@ function StdoutOutput({ text }: { text: string }) {
 
 function ImageOutput({ data, mimeType }: { data: string; mimeType: string }) {
   return (
-    <div className={`${section} px-4 py-2 flex justify-center`}>
+    <div className="px-4 py-2 flex justify-center">
       <img
         src={`data:${mimeType};base64,${data}`}
         alt="Cell output"
@@ -34,7 +34,7 @@ function ImageOutput({ data, mimeType }: { data: string; mimeType: string }) {
 function SvgOutput({ data }: { data: string }) {
   return (
     <div
-      className={`${section} px-4 py-2 flex justify-center [&_svg]:max-w-full [&_svg]:h-auto`}
+      className="px-4 py-2 flex justify-center [&_svg]:max-w-full [&_svg]:h-auto"
       dangerouslySetInnerHTML={{ __html: data }}
     />
   );
@@ -43,12 +43,12 @@ function SvgOutput({ data }: { data: string }) {
 function HtmlOutput({ data, id }: { data: string; id: string }) {
   if (hasScripts(data)) {
     return (
-      <div className={`${section}`}>
+      <div className="px-4 py-2">
         <iframe
           srcDoc={data}
           sandbox="allow-scripts allow-same-origin"
-          className="w-full border-0 rounded-md"
-          style={{ height: "400px" }}
+          className="w-full border-0 rounded-md min-h-[300px]"
+          style={{ height: "auto", aspectRatio: "16/10" }}
           title={`html-${id}`}
         />
       </div>
@@ -56,7 +56,7 @@ function HtmlOutput({ data, id }: { data: string; id: string }) {
   }
   return (
     <div
-      className={`${section} px-4 py-2 max-w-full overflow-auto`}
+      className="px-4 py-2 max-w-full overflow-auto"
       dangerouslySetInnerHTML={{ __html: data }}
     />
   );
@@ -64,7 +64,7 @@ function HtmlOutput({ data, id }: { data: string; id: string }) {
 
 function MarkdownOutput({ data }: { data: string }) {
   return (
-    <div className={`${section} px-4 py-1.5 prose dark:prose-invert max-w-none`}>
+    <div className="px-4 py-1.5 prose dark:prose-invert max-w-none">
       <Markdown>{data}</Markdown>
     </div>
   );
@@ -72,7 +72,7 @@ function MarkdownOutput({ data }: { data: string }) {
 
 function VideoOutput({ data, mimeType }: { data: string; mimeType: string }) {
   return (
-    <div className={`${section} px-4 py-2 flex justify-center`}>
+    <div className="px-4 py-2 flex justify-center">
       <video controls className="max-w-full rounded-md">
         <source src={`data:${mimeType};base64,${data}`} type={mimeType} />
       </video>
@@ -82,7 +82,7 @@ function VideoOutput({ data, mimeType }: { data: string; mimeType: string }) {
 
 function AudioOutput({ data, mimeType }: { data: string; mimeType: string }) {
   return (
-    <div className={`${section} px-4 py-2`}>
+    <div className="px-4 py-2">
       <audio controls className="w-full">
         <source src={`data:${mimeType};base64,${data}`} type={mimeType} />
       </audio>
@@ -92,7 +92,7 @@ function AudioOutput({ data, mimeType }: { data: string; mimeType: string }) {
 
 function LatexOutput({ data }: { data: string }) {
   return (
-    <div className={`${section} px-4 py-2 text-muted-foreground italic`}>
+    <div className="px-4 py-2 text-muted-foreground italic">
       [LaTeX: {data.slice(0, 200)}]
       {data.length > 200 ? "..." : ""}
     </div>
@@ -101,7 +101,7 @@ function LatexOutput({ data }: { data: string }) {
 
 function JavaScriptOutput({ data }: { data: string }) {
   return (
-    <div className={`${section} px-4 py-2`}>
+    <div className="px-4 py-2">
       <iframe
         srcDoc={`<!DOCTYPE html><html><body><script>${data}<\/script></body></html>`}
         sandbox="allow-scripts"
@@ -115,7 +115,7 @@ function JavaScriptOutput({ data }: { data: string }) {
 
 function PlainTextOutput({ data }: { data: string }) {
   return (
-    <div className={`${section} px-4 py-2`}>
+    <div className="px-4 py-2">
       <pre className="text-sm font-mono whitespace-pre-wrap">{data}</pre>
     </div>
   );
@@ -160,13 +160,13 @@ export function NotebookOutput({ displayData, output, stderr, error }: NotebookO
   if (!hasContent) return null;
 
   return (
-    <div className="border-t">
+    <div>
       {output && <StdoutOutput text={output} />}
       {displayData.map((bundle, i) => (
         <MimeBundleRenderer key={i} bundle={bundle} id={`b-${i}`} />
       ))}
       {stderr && (
-        <div className="p-3 border-t border-warning/20">
+        <div className={`${separator} p-3`}>
           <Alert variant="warning">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Warning</AlertTitle>
@@ -177,7 +177,7 @@ export function NotebookOutput({ displayData, output, stderr, error }: NotebookO
         </div>
       )}
       {error && (
-        <div className="p-3 border-t border-destructive/20">
+        <div className={`${separator} p-3`}>
           <Alert variant="error">
             <XCircle className="h-4 w-4" />
             <AlertTitle>Error</AlertTitle>
