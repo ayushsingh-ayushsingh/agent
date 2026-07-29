@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { AppSidebar } from "@/components/app-sidebar";
 import {
   Breadcrumb,
@@ -13,23 +15,11 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { getAuth } from "@/lib/auth";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-
 export default async function Page({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getAuth().api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) {
-    redirect("/auth");
-  }
-
   return (
     <SidebarProvider>
       <AppSidebar className="z-999" />

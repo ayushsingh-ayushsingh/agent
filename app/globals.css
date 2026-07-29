@@ -329,3 +329,92 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 ::-webkit-scrollbar-corner {
     background: transparent;
 }*/
+
+.notebook-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  outline: none;
+}
+
+.cell {
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  transition: border-color 0.1s;
+}
+.cell--active {
+  border-left-color: #3b82f6;
+}
+.cell--editing .cell__editor-area {
+  outline: 1px solid #3b82f6;
+  border-radius: 2px;
+}
+
+.cell-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2px 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.cell:hover .cell-toolbar,
+.cell--active .cell-toolbar {
+  opacity: 1;
+}
+.cell-toolbar__status { font-size: 10px; color: #666; }
+.cell-toolbar__status--running { color: #f59e0b; }
+.cell-toolbar__status--done { color: #22c55e; }
+.cell-toolbar__status--error { color: #ef4444; }
+.cell-toolbar__btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.cell-toolbar__btn:hover { color: #fff; }
+.cell-toolbar__btn--danger:hover { color: #ef4444; }
+
+.cell__editor-area { font-size: 13px; }
+
+.cell__output-area { padding: 8px 0 8px 16px; }
+.cell-output { min-height: 4px; }
+
+.cell__error {
+  margin: 4px 0;
+  padding: 6px 12px;
+  background: #450a0a;
+  color: #fca5a5;
+  font-size: 12px;
+  font-family: monospace;
+  border-radius: 2px;
+}
+
+.add-cell-button-row {
+  display: flex;
+  justify-content: center;
+  height: 20px;
+  position: relative;
+}
+.add-cell-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.add-cell-button-row:hover .add-cell-button { opacity: 1; }
+
+.notebook-loading { padding: 2rem; color: #666; font-family: monospace; }
